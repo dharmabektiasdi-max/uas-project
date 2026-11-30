@@ -18,9 +18,9 @@ Berikut adalah anggota tim yang berkontribusi dalam pengembangan **SembakoConsol
 
 | No | Nama Lengkap | NIM | GitHub | Fokus Pekerjaan / Fitur | PR Utama |
 | :-: | :--- | :---: | :--- | :--- | :-: |
-| 1 | **Dharma Bektiasdi** | `263140707111065` | [@dharmabektiasdi](https://github.com/dharmabektiasdi) | Inisialisasi Repositori, Laporan Progress 1, & Kerangka Menu Utama | - |
-| 2 | **Sami Ahmad Adani** | `263140707111054` | [@samiahmadadani](https://github.com/samiahmadadani) | Fitur Tambah Barang (*Create*), Lihat Stok (*Read*), & Validasi Input | - |
-| 3 | **[Nama Anggota 3]** | `-` | [@](https://github.com/) | Fitur Ubah Data (*Update*), Hapus Barang (*Delete*), & Pencarian (*Search*) | - |
+| 1 | **Dharma Bektiasdi** | `263140707111065` | [@dharmabektiasdi](https://github.com/dharmabektiasdi) | Repositori Public Github Fitur Main utama, create, read| - |
+| 2 | **Sami Ahmad Adani** | `263140707111054` | [@samiahmadadani](https://github.com/samiahmadadani) | Fitur Update & Laporan, FLowchart | - |
+| 3 | **[Nama Anggota 3]** | `-` | [@](https://github.com/) | - | - |
 
 ## ✨ Fitur Utama Aplikasi
 
