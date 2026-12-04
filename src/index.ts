@@ -96,7 +96,84 @@ function tambahBarangBaru(data: Sembako[]): Sembako | null {
     return null;
 }
 
-// --- 3. Menu Utama ---
+// --- 3. Fitur Read (Tampil Semua & Detail Berdasarkan ID) ---
+
+// Fungsi untuk menampilkan seluruh daftar barang di stokToko
+function tampilkanSemuaBarang(data: Sembako[]): void {
+    console.log("\n--- DAFTAR SEMUA BARANG SEMBAKO ---");
+
+    // Penanganan jika array data kosong
+    if (data.length === 0) {
+        console.log("Data stok toko masih kosong. Belum ada barang yang terdaftar.");
+        return;
+    }
+
+    let totalJenisBarang = data.length;
+    let totalUnitStok = 0;
+    let totalNilaiAset = 0;
+
+    console.log("--------------------------------------------------------------------------");
+    console.log("ID    | Nama Barang               | Kategori   | Harga (Rp)   | Stok");
+    console.log("--------------------------------------------------------------------------");
+
+    data.forEach((item) => {
+        const idCol = item.id.padEnd(5, " ");
+        const namaCol = item.nama.padEnd(25, " ");
+        const kategoriCol = item.kategori.padEnd(10, " ");
+        const hargaCol = item.harga.toLocaleString("id-ID").padStart(12, " ");
+        const stokCol = String(item.stok).padStart(5, " ");
+
+        console.log(`${idCol} | ${namaCol} | ${kategoriCol} | ${hargaCol} | ${stokCol}`);
+
+        // Menghitung akumulasi ringkasan inventaris
+        totalUnitStok += item.stok;
+        totalNilaiAset += item.harga * item.stok;
+    });
+
+    console.log("--------------------------------------------------------------------------");
+    console.log(`Total Jenis Barang : ${totalJenisBarang} macam`);
+    console.log(`Total Seluruh Stok : ${totalUnitStok} unit`);
+    console.log(`Total Nilai Aset   : Rp${totalNilaiAset.toLocaleString("id-ID")}`);
+}
+
+// Fungsi untuk melihat detail satu barang berdasarkan ID
+function lihatDetailBarang(data: Sembako[]): void {
+    console.log("\n--- DETAIL SATU BARANG ---");
+
+    // Penanganan jika array data kosong
+    if (data.length === 0) {
+        console.log("Data stok toko masih kosong. Tidak ada barang yang dapat dilihat.");
+        return;
+    }
+
+    const idCari = inputWajibTeks("Masukkan ID Barang yang ingin dilihat: ").toUpperCase();
+
+    // Mencari item yang cocok secara case-insensitive
+    const barangDitemukan = data.find((item) => item.id.toUpperCase() === idCari);
+
+    if (!barangDitemukan) {
+        console.log(`Barang dengan ID "${idCari}" tidak ditemukan di dalam stok.`);
+        return;
+    }
+
+    const subtotalNilai = barangDitemukan.harga * barangDitemukan.stok;
+    const statusStok = barangDitemukan.stok === 0 
+        ? "HABIS" 
+        : barangDitemukan.stok <= 5 
+            ? "MENIPIS" 
+            : "AMAN";
+
+    console.log("\n=========================================");
+    console.log(` ID Barang    : ${barangDitemukan.id}`);
+    console.log(` Nama Barang  : ${barangDitemukan.nama}`);
+    console.log(` Kategori     : ${barangDitemukan.kategori}`);
+    console.log(` Harga Satuan : Rp${barangDitemukan.harga.toLocaleString("id-ID")}`);
+    console.log(` Jumlah Stok  : ${barangDitemukan.stok} unit (${statusStok})`);
+    console.log(` Nilai Total  : Rp${subtotalNilai.toLocaleString("id-ID")}`);
+    console.log("=========================================");
+}
+
+// --- 4. Menu Utama ---
 let isRunning: boolean = true;
 
 console.log("=========================================");
@@ -121,11 +198,12 @@ while (isRunning) {
             tambahBarangBaru(stokToko);
             break;
         case "2":
-            console.log("\n[Fitur Tampilkan Semua belum tersedia]");
-            console.log(`Jumlah macam barang saat ini: ${stokToko.length}`);
+            // Menjalankan fitur Read All
+            tampilkanSemuaBarang(stokToko);
             break;
         case "3":
-            console.log("\n[Fitur Detail Barang belum tersedia]");
+            // Menjalankan fitur Read Detail by ID
+            lihatDetailBarang(stokToko);
             break;
         case "4":
             console.log("\n[Fitur Ubah Barang belum tersedia]");
