@@ -56,6 +56,25 @@ function inputAngkaNonNegatif(label: string): number {
     return angka;
 }
 
+// Fungsi bantuan untuk mengubah angka opsional (kosong = pertahankan nilai lama)
+function inputAngkaOpsional(label: string, nilaiLama: number): number {
+    while (true) {
+        const rawInput = prompt(label).trim();
+        if (rawInput === "") {
+            return nilaiLama;
+        }
+
+        const angka = Number(rawInput);
+        if (Number.isNaN(angka)) {
+            console.log("Input harus berupa angka yang valid!");
+        } else if (angka < 0) {
+            console.log("Nilai tidak boleh negatif (harus >= 0)!");
+        } else {
+            return angka;
+        }
+    }
+}
+
 // Fungsi bertipe untuk membuat item Sembako baru dan menyimpannya ke array dengan push
 function tambahBarangBaru(data: Sembako[]): Sembako | null {
     console.log("\n--- TAMBAH BARANG BARU ---");
@@ -89,7 +108,7 @@ function tambahBarangBaru(data: Sembako[]): Sembako | null {
         // Menambahkan data baru ke dalam array utama
         data.push(itemBaru);
         console.log(`\nBerhasil menambahkan barang "${itemBaru.nama}" (ID: ${itemBaru.id}).`);
-        console.log(`Total nilai stok awal barang ini: Rp${nilaiPersediaanAwal}`);
+        console.log(`Total nilai stok awal barang ini: Rp${nilaiPersediaanAwal.toLocaleString("id-ID")}`);
         return itemBaru;
     }
 
@@ -157,10 +176,10 @@ function lihatDetailBarang(data: Sembako[]): void {
     }
 
     const subtotalNilai = barangDitemukan.harga * barangDitemukan.stok;
-    const statusStok = barangDitemukan.stok === 0 
-        ? "HABIS" 
-        : barangDitemukan.stok <= 5 
-            ? "MENIPIS" 
+    const statusStok = barangDitemukan.stok === 0
+        ? "HABIS"
+        : barangDitemukan.stok <= 5
+            ? "MENIPIS"
             : "AMAN";
 
     console.log("\n=========================================");
@@ -173,7 +192,89 @@ function lihatDetailBarang(data: Sembako[]): void {
     console.log("=========================================");
 }
 
-// --- 4. Menu Utama ---
+// --- 4. Fitur Update & Delete ---
+
+// Fungsi untuk mengubah data atau stok barang berdasarkan ID
+function ubahDataBarang(data: Sembako[]): boolean {
+    console.log("\n--- UBAH DATA / STOK BARANG ---");
+
+    if (data.length === 0) {
+        console.log("Data stok toko masih kosong. Tidak ada barang yang dapat diubah.");
+        return false;
+    }
+
+    const idTarget = inputWajibTeks("Masukkan ID Barang yang ingin diubah: ").toUpperCase();
+    const targetItem = data.find((item) => item.id.toUpperCase() === idTarget);
+
+    if (!targetItem) {
+        console.log(`Barang dengan ID "${idTarget}" tidak ditemukan.`);
+        return false;
+    }
+
+    console.log(`\nData saat ini untuk ID ${targetItem.id}:`);
+    console.log(`- Nama Barang : ${targetItem.nama}`);
+    console.log(`- Kategori    : ${targetItem.kategori}`);
+    console.log(`- Harga (Rp)  : ${targetItem.harga.toLocaleString("id-ID")}`);
+    console.log(`- Stok        : ${targetItem.stok}`);
+    console.log("(Tekan Enter tanpa mengetik apa pun untuk mempertahankan nilai lama)");
+
+    const namaBaru = prompt(`Nama Barang baru [${targetItem.nama}]: `).trim();
+    const kategoriBaru = prompt(`Kategori baru [${targetItem.kategori}]: `).trim();
+    const hargaBaru = inputAngkaOpsional(`Harga baru (Rp) [${targetItem.harga}]: `, targetItem.harga);
+    const stokBaru = Math.floor(
+        inputAngkaOpsional(`Jumlah Stok baru [${targetItem.stok}]: `, targetItem.stok)
+    );
+
+    if (namaBaru.length > 0) {
+        targetItem.nama = namaBaru;
+    }
+    if (kategoriBaru.length > 0) {
+        targetItem.kategori = kategoriBaru;
+    }
+    targetItem.harga = hargaBaru;
+    targetItem.stok = stokBaru;
+
+    console.log(`\nBerhasil memperbarui data barang "${targetItem.nama}" (ID: ${targetItem.id}).`);
+    return true;
+}
+
+// Fungsi untuk menghapus barang berdasarkan ID dengan konfirmasi
+function hapusBarang(data: Sembako[]): boolean {
+    console.log("\n--- HAPUS BARANG ---");
+
+    if (data.length === 0) {
+        console.log("Data stok toko masih kosong. Tidak ada barang yang dapat dihapus.");
+        return false;
+    }
+
+    const idTarget = inputWajibTeks("Masukkan ID Barang yang ingin dihapus: ").toUpperCase();
+    const indexTarget = data.findIndex((item) => item.id.toUpperCase() === idTarget);
+
+    if (indexTarget === -1) {
+        console.log(`Barang dengan ID "${idTarget}" tidak ditemukan.`);
+        return false;
+    }
+
+    const barangDihapus = data[indexTarget];
+    if (!barangDihapus) {
+        console.log("Barang tidak ditemukan.");
+        return false;
+    }
+
+    console.log(`\nBarang yang akan dihapus: [${barangDihapus.id}] ${barangDihapus.nama} (Stok: ${barangDihapus.stok})`);
+    const konfirmasi = prompt("Yakin ingin menghapus barang ini? (y/n): ").trim().toLowerCase();
+
+    if (konfirmasi !== "y" && konfirmasi !== "ya") {
+        console.log("Penghapusan dibatalkan.");
+        return false;
+    }
+
+    data.splice(indexTarget, 1);
+    console.log(`Barang "${barangDihapus.nama}" (ID: ${barangDihapus.id}) berhasil dihapus dari stok.`);
+    return true;
+}
+
+// --- 5. Menu Utama ---
 let isRunning: boolean = true;
 
 console.log("=========================================");
@@ -190,7 +291,7 @@ while (isRunning) {
     console.log("6. Cari Barang");
     console.log("0. Keluar");
 
-    const menu = prompt("Pilih menu (0-6): ");
+    const menu = prompt("Pilih menu (0-6): ").trim();
 
     switch (menu) {
         case "1":
@@ -206,10 +307,12 @@ while (isRunning) {
             lihatDetailBarang(stokToko);
             break;
         case "4":
-            console.log("\n[Fitur Ubah Barang belum tersedia]");
+            // Menjalankan fitur Update
+            ubahDataBarang(stokToko);
             break;
         case "5":
-            console.log("\n[Fitur Hapus Barang belum tersedia]");
+            // Menjalankan fitur Delete
+            hapusBarang(stokToko);
             break;
         case "6":
             console.log("\n[Fitur Cari Barang belum tersedia]");
