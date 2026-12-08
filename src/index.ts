@@ -274,6 +274,18 @@ function hapusBarang(data: Sembako[]): boolean {
     return true;
 }
 
+// --- 5. Fitur Search (Pencarian Barang) ---
+function cariBarang(data: Sembako[]): void {
+
+    function cariBarang(data: Sembako[]): void {
+    console.log("\n========== CARI BARANG SEMBAKO ==========");
+
+    if (data.length === 0) {
+        console.log("Data stok toko masih kosong.");
+        return;
+    }
+}
+
 // --- 5. Menu Utama ---
 let isRunning: boolean = true;
 
