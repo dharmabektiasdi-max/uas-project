@@ -276,14 +276,75 @@ function hapusBarang(data: Sembako[]): boolean {
 
 // --- 5. Fitur Search (Pencarian Barang) ---
 function cariBarang(data: Sembako[]): void {
-
-    function cariBarang(data: Sembako[]): void {
     console.log("\n========== CARI BARANG SEMBAKO ==========");
 
     if (data.length === 0) {
         console.log("Data stok toko masih kosong.");
         return;
     }
+
+    const kataKunci = inputWajibTeks(
+        "Masukkan kata kunci (ID/Nama/Kategori): "
+    ).toLowerCase();
+
+        console.log("\nPilihan Kategori:");
+    console.log("1. Beras");
+    console.log("2. Minyak");
+    console.log("3. Semua Kategori");
+
+    const pilihanKategori = inputWajibTeks(
+        "Pilih kategori (1/2/3): "
+    );
+
+        let filterKategori = "";
+
+    switch (pilihanKategori) {
+        case "1":
+            filterKategori = "beras";
+            break;
+        case "2":
+            filterKategori = "minyak";
+            break;
+        case "3":
+            filterKategori = "semua";
+            break;
+        default:
+            console.log("Pilihan kategori tidak valid.");
+            return;
+    }
+    
+        const hasilPencarian = data.filter((item) => {
+        const cocokKataKunci =
+            item.id.toLowerCase().includes(kataKunci) ||
+            item.nama.toLowerCase().includes(kataKunci) ||
+            item.kategori.toLowerCase().includes(kataKunci);
+
+        const cocokKategori =
+            filterKategori === "semua" ||
+            item.kategori.toLowerCase() === filterKategori;
+
+        return cocokKataKunci && cocokKategori;
+    });
+    
+        console.log("\n========== HASIL PENCARIAN ==========");
+    console.log(`Jumlah barang ditemukan: ${hasilPencarian.length}`);
+
+        if (hasilPencarian.length === 0) {
+        console.log("Barang yang dicari tidak ditemukan.");
+        return;
+    }
+
+        console.log("-----------------------------------------------");
+    console.log("ID\tNama\t\t\tKategori\tHarga\tStok");
+    console.log("-----------------------------------------------");
+
+    for (const item of hasilPencarian) {
+        console.log(
+            `${item.id}\t${item.nama}\t${item.kategori}\t\tRp${item.harga}\t${item.stok}`
+        );
+    }
+
+    console.log("-----------------------------------------------");
 }
 
 // --- 5. Menu Utama ---
@@ -327,7 +388,7 @@ while (isRunning) {
             hapusBarang(stokToko);
             break;
         case "6":
-            console.log("\n[Fitur Cari Barang belum tersedia]");
+            cariBarang(stokToko);
             break;
         case "0":
             console.log("\nTutup toko. Terima kasih!");
