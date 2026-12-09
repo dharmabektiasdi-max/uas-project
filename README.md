@@ -18,7 +18,7 @@ Berikut adalah anggota tim yang berkontribusi dalam pengembangan **SembakoConsol
 
 | No | Nama Lengkap | NIM | GitHub | Fokus Pekerjaan / Fitur | PR Utama |
 | :-: | :--- | :---: | :--- | :--- | :-: |
-| 1 | **Dharma Bektiasdi** | `263140707111065` | [@dharmabektiasdi](https://github.com/dharmabektiasdi) | Repositori Public, Fitur Main Utama| - |
+| 1 | **Dharma Bektiasdi** | `263140707111065` | [@dharmabektiasdi](https://github.com/dharmabektiasdi) | Repositori Public, Fitur Main Utama, fitur read| - |
 | 2 | **Sami Ahmad Adani** | `263140707111054` | [@samiahmadadani](https://github.com/samiahmadadani) | Fitur Create, update & Delete, & Laporan| - |
 | 3 | **Panji Daffa Nugraha** | `263140707111079` | [@SeyXz](https://github.com/SeyXz) | Fitur Search & Laporan | - |
 
