@@ -287,44 +287,12 @@ function cariBarang(data: Sembako[]): void {
         "Masukkan kata kunci (ID/Nama/Kategori): "
     ).toLowerCase();
 
-        console.log("\nPilihan Kategori:");
-    console.log("1. Beras");
-    console.log("2. Minyak");
-    console.log("3. Semua Kategori");
-
-    const pilihanKategori = inputWajibTeks(
-        "Pilih kategori (1/2/3): "
+    const hasilPencarian = data.filter((item) => {
+    return (
+        item.id.toLowerCase().includes(kataKunci) ||
+        item.nama.toLowerCase().includes(kataKunci)
     );
-
-        let filterKategori = "";
-
-    switch (pilihanKategori) {
-        case "1":
-            filterKategori = "beras";
-            break;
-        case "2":
-            filterKategori = "minyak";
-            break;
-        case "3":
-            filterKategori = "semua";
-            break;
-        default:
-            console.log("Pilihan kategori tidak valid.");
-            return;
-    }
-    
-        const hasilPencarian = data.filter((item) => {
-        const cocokKataKunci =
-            item.id.toLowerCase().includes(kataKunci) ||
-            item.nama.toLowerCase().includes(kataKunci) ||
-            item.kategori.toLowerCase().includes(kataKunci);
-
-        const cocokKategori =
-            filterKategori === "semua" ||
-            item.kategori.toLowerCase() === filterKategori;
-
-        return cocokKataKunci && cocokKategori;
-    });
+});
     
         console.log("\n========== HASIL PENCARIAN ==========");
     console.log(`Jumlah barang ditemukan: ${hasilPencarian.length}`);
