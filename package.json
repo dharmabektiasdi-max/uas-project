@@ -14,7 +14,7 @@
     "@types/node": "^26.6.10",
     "@types/prompt-sync": "^4.2.3",
     "ts-node": "^10.9.2",
-    "typescript": "^7.0.2"
+    "typescript": "^5.9.3"
   },
   "dependencies": {
     "prompt-sync": "^4.2.0"
